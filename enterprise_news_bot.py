@@ -2,6 +2,7 @@ import html
 import json
 import os
 import re
+import time
 from difflib import SequenceMatcher
 from typing import Any, Dict, List
 
@@ -10,6 +11,7 @@ import requests
 from bs4 import BeautifulSoup
 from google import genai
 from google.genai import types
+from google.genai.errors import ServerError
 from pydantic import BaseModel, Field
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
@@ -21,6 +23,7 @@ MIN_IMPORTANCE_SCORE = 6
 MAX_ITEMS_PER_POST = 8
 TITLE_SIMILARITY_THRESHOLD = 0.72
 GEMINI_MODEL = "gemini-3.5-flash-lite"
+FALLBACK_MODEL = "gemini-2.5-flash-lite"
 
 SECTOR_FEEDS: Dict[str, List[Dict[str, str]]] = {
     "Doanh nghiệp niêm yết & Chứng khoán": [
@@ -214,15 +217,33 @@ Danh sách bài viết đầu vào:
 {json.dumps(articles[:50], ensure_ascii=False, indent=2)}
 """
 
-    response = client.models.generate_content(
-        model=GEMINI_MODEL,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            temperature=0.2,
-            response_mime_type="application/json",
-            response_schema=CuratedBatch,
-        ),
-    )
+    models_to_try = [GEMINI_MODEL, FALLBACK_MODEL]
+    response = None
+    last_err = None
+
+    for model_name in models_to_try:
+        for attempt in range(3):
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        temperature=0.2,
+                        response_mime_type="application/json",
+                        response_schema=CuratedBatch,
+                    ),
+                )
+                break
+            except ServerError as e:
+                last_err = e
+                wait_sec = 4 * (attempt + 1)
+                print(f"[WARN] Model {model_name} gặp lỗi 503 (lần {attempt + 1}/3), thử lại sau {wait_sec}s...")
+                time.sleep(wait_sec)
+        if response is not None:
+            break
+
+    if response is None:
+        raise last_err
 
     batch = CuratedBatch.model_validate_json(response.text)
 
