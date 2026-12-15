@@ -18,67 +18,72 @@ TELEGRAM_CHANNEL_ID = os.getenv("TELEGRAM_CHANNEL_ID", "")
 
 STATE_FILE = "news_state.json"
 MIN_IMPORTANCE_SCORE = 6
-MAX_ITEMS_PER_POST = 7
+MAX_ITEMS_PER_POST = 8
 TITLE_SIMILARITY_THRESHOLD = 0.72
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 SECTOR_FEEDS: Dict[str, List[Dict[str, str]]] = {
-    "Tài chính - Ngân hàng - Chứng khoán": [
+    "Doanh nghiệp niêm yết & Chứng khoán": [
+        {"name": "Vietstock Tin mới", "url": "https://vietstock.vn/rss/tin-moi-nhat.rss"},
+        {"name": "Vietstock Cổ phiếu", "url": "https://vietstock.vn/rss/co-phieu.rss"},
+        {"name": "Vietstock Doanh nghiệp", "url": "https://vietstock.vn/rss/doanh-nghiep.rss"},
         {"name": "CafeF Chứng khoán", "url": "https://cafef.vn/thi-truong-chung-khoan.rss"},
+        {"name": "CafeF Doanh nghiệp", "url": "https://cafef.vn/doanh-nghiep.rss"},
+        {"name": "VnEconomy Doanh nghiệp", "url": "https://vneconomy.vn/doanh-nghiep.rss"},
+        {"name": "VnEconomy Chứng khoán", "url": "https://vneconomy.vn/chung-khoan.rss"},
+    ],
+    "Tài chính - Ngân hàng": [
+        {"name": "Vietstock Tài chính", "url": "https://vietstock.vn/rss/tai-chinh.rss"},
         {"name": "CafeF Tài chính - Ngân hàng", "url": "https://cafef.vn/tai-chinh-ngan-hang.rss"},
         {"name": "VnEconomy Tài chính", "url": "https://vneconomy.vn/tai-chinh.rss"},
-        {"name": "Báo Đầu tư Tài chính - Chứng khoán", "url": "https://baodautu.vn/tai-chinh-chung-khoan.rss"},
         {"name": "Báo Đầu tư Ngân hàng", "url": "https://baodautu.vn/ngan-hang.rss"},
-        {"name": "VietNamNet Kinh doanh", "url": "https://vietnamnet.vn/rss/kinh-doanh.rss"},
+        {"name": "Báo Đầu tư Tài chính - Chứng khoán", "url": "https://baodautu.vn/tai-chinh-chung-khoan.rss"},
     ],
-    "Doanh nghiệp & Sản xuất - Công nghiệp": [
-        {"name": "CafeF Doanh nghiệp", "url": "https://cafef.vn/doanh-nghiep.rss"},
+    "Đầu tư - Dự án - Bất động sản - Kinh doanh": [
         {"name": "VnExpress Kinh doanh", "url": "https://vnexpress.net/rss/kinh-doanh.rss"},
-        {"name": "VnEconomy Doanh nghiệp", "url": "https://vneconomy.vn/doanh-nghiep.rss"},
         {"name": "Báo Đầu tư Doanh nghiệp", "url": "https://baodautu.vn/doanh-nghiep.rss"},
+        {"name": "Báo Đầu tư Đầu tư", "url": "https://baodautu.vn/dau-tu.rss"},
+        {"name": "CafeF Bất động sản", "url": "https://cafef.vn/bat-dong-san.rss"},
+        {"name": "VnEconomy Địa ốc", "url": "https://vneconomy.vn/dia-oc.rss"},
         {"name": "Thanh Niên Kinh tế", "url": "https://thanhnien.vn/rss/kinh-te.rss"},
         {"name": "Tuổi Trẻ Kinh doanh", "url": "https://tuoitre.vn/rss/kinh-doanh.rss"},
     ],
-    "Bất động sản - Xây dựng - Hạ tầng": [
-        {"name": "CafeF Bất động sản", "url": "https://cafef.vn/bat-dong-san.rss"},
-        {"name": "VnEconomy Địa ốc", "url": "https://vneconomy.vn/dia-oc.rss"},
-        {"name": "Báo Đầu tư Bất động sản", "url": "https://baodautu.vn/bat-dong-san.rss"},
-        {"name": "VnExpress Bất động sản", "url": "https://vnexpress.net/rss/bat-dong-san.rss"},
-    ],
-    "Công nghệ - Viễn thông - Chuyển đổi số": [
-        {"name": "VnExpress Số hóa", "url": "https://vnexpress.net/rss/so-hoa.rss"},
-        {"name": "VnEconomy Kinh tế số", "url": "https://vneconomy.vn/kinh-te-so.rss"},
-        {"name": "VietNamNet Công nghệ", "url": "https://vietnamnet.vn/rss/cong-nghe.rss"},
-        {"name": "Báo Đầu tư Công nghệ", "url": "https://baodautu.vn/cong-nghe.rss"},
-    ],
-    "Thị trường - Xuất nhập khẩu - Vĩ mô VN": [
-        {"name": "CafeF Vĩ mô - Đầu tư", "url": "https://cafef.vn/vi-mo-dau-tu.rss"},
-        {"name": "VnEconomy Thị trường", "url": "https://vneconomy.vn/thi-truong.rss"},
-        {"name": "Báo Đầu tư Đầu tư", "url": "https://baodautu.vn/dau-tu.rss"},
-        {"name": "Báo Đầu tư Chính sách", "url": "https://baodautu.vn/chinh-sach.rss"},
-    ],
+}
+
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/124.0.0.0 Safari/537.36"
+    )
 }
 
 
 class CuratedNewsItem(BaseModel):
     hashtag: str = Field(
-        description="Hashtag viết liền không dấu, ưu tiên mã CK nếu niêm yết (vd: #SSI, #MSR, #FPT) hoặc tên doanh nghiệp/tổ chức (vd: #VinFast, #NHNN)."
+        description=(
+            "Gắn mã cổ phiếu / tên doanh nghiệp viết liền không dấu, nếu bài liên quan nhiều mã/tổ chức "
+            "thì nối bằng dấu / (ví dụ: #GEL/VSC/PXL, #PGB/LPB, #TIN, #PLX/PCC, #TCB). Không có khoảng trắng."
+        )
     )
-    sector: str = Field(description="Nhóm ngành chính của tin tức.")
-    headline: str = Field(description="Tiêu đề tiếng Việt ngắn gọn, súc tích, nêu rõ doanh nghiệp và sự kiện chính.")
+    headline: str = Field(
+        description="Tiêu đề tiếng Việt ngắn gọn, rõ sự kiện/con số chính, không kèm tên báo đầu câu."
+    )
     summary: str = Field(
-        description="Tóm tắt đúng 2-3 câu súc tích: chuyện gì xảy ra, con số/mốc thời gian chính, và tác động tới doanh nghiệp/dòng vốn/chuỗi cung ứng/chính sách tại Việt Nam."
+        description=(
+            "Tóm tắt sạch sẽ 2-3 câu hoàn chỉnh, có dấu chấm câu đầy đủ, nêu rõ diễn biến, con số/mốc thời gian "
+            "và ý nghĩa với doanh nghiệp/thị trường. Tuyệt đối không có mã HTML, tag, hay câu bị cắt lửng."
+        )
     )
     importance_score: int = Field(
-        description="Điểm mức độ quan trọng từ 1 đến 10. Chấm >= 6 cho tin có tác động/thông tin đáng chú ý tới doanh nghiệp Việt Nam; tin vặt, tin PR hoặc tin thuần quốc tế chấm <= 4."
+        description="Điểm mức độ quan trọng từ 1 đến 10 cho tin doanh nghiệp/chứng khoán/dự án/nhân sự/tài chính Việt Nam."
     )
     is_vietnam_business: bool = Field(
-        description="True nếu bài viết liên quan trực tiếp đến doanh nghiệp, thị trường, dòng vốn hoặc chính sách kinh tế tại Việt Nam; False nếu là tin thuần quốc tế."
+        description="True nếu là tin doanh nghiệp, cổ phiếu, dự án, nhân sự, tài chính hoặc kinh tế Việt Nam; False nếu là tin thuần quốc tế."
     )
     is_duplicate_event: bool = Field(
-        description="True nếu bài này trùng sự kiện với một bài khác đã chọn trong danh sách."
+        description="True nếu trùng sự kiện với tin khác đã chọn trong cùng đợt."
     )
-    source_name: str = Field(description="Tên báo/nguồn tin gốc.")
     url: str = Field(description="Giữ nguyên chính xác URL gốc của bài viết.")
 
 
@@ -102,8 +107,8 @@ def load_state(filepath: str = STATE_FILE) -> Dict[str, List[str]]:
 
 def save_state(state: Dict[str, List[str]], filepath: str = STATE_FILE) -> None:
     trimmed = {
-        "urls": state["urls"][-3500:],
-        "titles": state["titles"][-1500:],
+        "urls": state["urls"][-4000:],
+        "titles": state["titles"][-2000:],
     }
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(trimmed, f, ensure_ascii=False, indent=2)
@@ -115,26 +120,43 @@ def normalize_title(title: str) -> str:
 
 def is_similar_title(title: str, existing_titles: List[str], threshold: float = TITLE_SIMILARITY_THRESHOLD) -> bool:
     norm_new = normalize_title(title)
-    for old in existing_titles[-400:]:
+    for old in existing_titles[-500:]:
         if SequenceMatcher(None, norm_new, normalize_title(old)).ratio() >= threshold:
             return True
     return False
 
 
+def clean_text(raw: str) -> str:
+    text = BeautifulSoup(raw or "", "html.parser").get_text(" ", strip=True)
+    text = re.sub(r"\b(span|data|path|node|svg|rect|circle)\b(?:\s+\w+){2,}", " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
 def fetch_snippet(url: str, timeout: int = 8) -> str:
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; VNBusinessBot/1.0)"}
     try:
-        resp = requests.get(url, headers=headers, timeout=timeout)
+        resp = requests.get(url, headers=HEADERS, timeout=timeout)
         resp.raise_for_status()
         soup = BeautifulSoup(resp.text, "html.parser")
-        paragraphs = [p.get_text(" ", strip=True) for p in soup.find_all("p")]
-        clean_p = [p for p in paragraphs if len(p) > 50][:4]
-        return " ".join(clean_p)[:850]
+        for bad in soup(["script", "style", "noscript", "svg"]):
+            bad.decompose()
+        paragraphs = [clean_text(p.get_text(" ", strip=True)) for p in soup.find_all("p")]
+        clean_p = [p for p in paragraphs if len(p) > 45][:4]
+        return " ".join(clean_p)[:900]
     except Exception:
         return ""
 
 
-def collect_vn_articles(state: Dict[str, List[str]], limit_per_feed: int = 8) -> List[Dict[str, Any]]:
+def parse_feed_with_headers(url: str, timeout: int = 10):
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=timeout)
+        resp.raise_for_status()
+        return feedparser.parse(resp.content)
+    except Exception:
+        return feedparser.parse(url)
+
+
+def collect_vn_articles(state: Dict[str, List[str]], limit_per_feed: int = 10) -> List[Dict[str, Any]]:
     seen_urls = set(state["urls"])
     seen_titles = list(state["titles"])
     collected: List[Dict[str, Any]] = []
@@ -142,23 +164,23 @@ def collect_vn_articles(state: Dict[str, List[str]], limit_per_feed: int = 8) ->
     for sector, feeds in SECTOR_FEEDS.items():
         for feed in feeds:
             try:
-                parsed = feedparser.parse(feed["url"])
-                if getattr(parsed, "bozo", False) and not parsed.entries:
-                    print(f"[WARN] Feed RSS có thể không hợp lệ hoặc không có bài: {feed['name']} ({feed['url']})")
+                parsed = parse_feed_with_headers(feed["url"])
+                if not parsed.entries:
+                    print(f"[WARN] Không lấy được entry từ RSS: {feed['name']} ({feed['url']})")
                     continue
 
                 for entry in parsed.entries[:limit_per_feed]:
                     url = (entry.get("link") or "").strip()
-                    title = (entry.get("title") or "").strip()
+                    title = clean_text(entry.get("title") or "")
                     if not url or not title:
                         continue
 
                     if url in seen_urls or is_similar_title(title, seen_titles):
                         continue
 
-                    summary_raw = BeautifulSoup(entry.get("summary", ""), "html.parser").get_text(" ", strip=True)
-                    extra = fetch_snippet(url) if len(summary_raw) < 120 else ""
-                    content = f"{summary_raw} {extra}".strip()[:950]
+                    summary_raw = clean_text(entry.get("summary") or entry.get("description") or "")
+                    extra = fetch_snippet(url) if len(summary_raw) < 140 else ""
+                    content = f"{summary_raw} {extra}".strip()[:1000]
 
                     collected.append({
                         "sector": sector,
@@ -178,20 +200,18 @@ def collect_vn_articles(state: Dict[str, List[str]], limit_per_feed: int = 8) ->
 def filter_score_and_summarize(articles: List[Dict[str, Any]]) -> List[CuratedNewsItem]:
     client = genai.Client(api_key=GEMINI_API_KEY)
 
-    prompt = f"""Bạn là biên tập viên bản tin doanh nghiệp Việt Nam chuyên nghiệp.
-Dưới đây là danh sách bài báo thu thập từ các báo kinh tế Việt Nam theo nhóm ngành.
+    prompt = f"""Bạn là biên tập viên bản tin doanh nghiệp niêm yết & thị trường vốn Việt Nam.
+Hãy chọn lọc và biên tập các tin tức doanh nghiệp Việt Nam từ danh sách dưới đây.
 
-Nhiệm vụ của bạn:
-1. CHỈ LẤY TIN DOANH NGHIỆP VIỆT NAM: Đánh dấu `is_vietnam_business = true` chỉ khi bài viết liên quan trực tiếp đến doanh nghiệp Việt Nam, doanh nghiệp FDI hoạt động tại Việt Nam, thị trường vốn/chứng khoán Việt Nam hoặc chính sách ảnh hưởng trực tiếp tới ngành nghề trong nước. Loại bỏ hoàn toàn tin thuần quốc tế (`is_vietnam_business = false`).
-2. KHỬ TRÙNG LẶP SỰ KIỆN: Nếu nhiều báo đưa cùng một sự kiện, chỉ giữ 1 bài đầy đủ số liệu nhất, các bài trùng đánh dấu `is_duplicate_event = true`.
-3. CHẤM ĐIỂM QUAN TRỌNG (1-10):
-   - 8-10: M&A, BCTC/lợi nhuận đột biến, tăng vốn/phát hành, dự án lớn, dịch chuyển chuỗi cung ứng, chính sách/thuế/lãi suất tác động mạnh tới doanh nghiệp.
-   - 6-7: Hợp tác chiến lược, mở rộng sản phẩm/thị trường, kế hoạch kinh doanh, chuyển động đáng chú ý của doanh nghiệp/ngành.
-   - 1-5: Tin PR quảng cáo sản phẩm nhỏ lẻ, tin đồn thiếu căn cứ.
-4. TÓM TẮT CHUẨN HÓA: Viết 2-3 câu súc tích, rõ sự kiện, con số/mốc thời gian và ý nghĩa tác động. Giữ nguyên chính xác `url` và `source_name`.
+Quy tắc biên tập:
+1. Chỉ chọn tin liên quan trực tiếp đến doanh nghiệp Việt Nam, cổ phiếu niêm yết/UPCoM, dự án đầu tư, M&A, thoái vốn, giao dịch cổ phiếu/nhân sự lãnh đạo, ngân hàng/tài chính hoặc chính sách kinh tế trong nước. Loại bỏ tin thuần quốc tế.
+2. Khử trùng lặp sự kiện: Nếu nhiều bài cùng nói về một sự kiện, chỉ giữ 1 tin rõ ràng, đầy đủ số liệu nhất.
+3. Chấm điểm `importance_score` (1-10): ưu tiên cao cho dự án lớn, M&A/thoái vốn, kết quả kinh doanh/cổ tức, giao dịch nội bộ/nhân sự cấp cao, biến động doanh nghiệp/ngành.
+4. Định dạng `hashtag`: viết liền không dấu, dùng mã CK hoặc tên doanh nghiệp/tổ chức; nếu liên quan nhiều mã/bên thì nối bằng dấu `/` (ví dụ: `#GEL/VSC/PXL`, `#PGB/LPB`, `#TIN`, `#PLX/PCC`).
+5. `headline` và `summary`: viết tiếng Việt chuẩn xác, có dấu câu hoàn chỉnh, không cắt lửng câu, không có rác HTML/ký tự lạ.
 
 Danh sách bài viết đầu vào:
-{json.dumps(articles[:40], ensure_ascii=False, indent=2)}
+{json.dumps(articles[:50], ensure_ascii=False, indent=2)}
 """
 
     response = client.models.generate_content(
@@ -217,24 +237,35 @@ Danh sách bài viết đầu vào:
 
 
 def sanitize_hashtag(raw_tag: str) -> str:
-    cleaned = re.sub(r"[^\w]", "", raw_tag.replace("#", ""), flags=re.UNICODE)
-    return f"#{cleaned}" if cleaned else "#DOANHNGHIEP"
+    parts = [re.sub(r"[^\w]", "", p.strip(), flags=re.UNICODE) for p in raw_tag.replace("#", "").split("/")]
+    parts = [p for p in parts if p]
+    return "#" + "/".join(parts) if parts else "#DNNY"
+
+
+def ensure_complete_summary(text: str) -> str:
+    cleaned = clean_text(text)
+    if not cleaned:
+        return ""
+    if cleaned[-1] not in ".!?…":
+        cleaned += "."
+    return cleaned
 
 
 def format_telegram_message(items: List[CuratedNewsItem]) -> str:
-    blocks = ["<b>Doanh Nghiệp_Tin nhanh 247:</b>"]
+    blocks = [
+        "<b>TP_DNNY _Tin nhanh 247:</b>\n<b>Doanh Nghiệp_Tin nhanh 247:</b>"
+    ]
 
     for item in items:
         hashtag = html.escape(sanitize_hashtag(item.hashtag))
-        headline = html.escape(item.headline.strip())
-        summary = html.escape(item.summary.strip())
-        source_name = html.escape(item.source_name.strip())
+        headline = html.escape(clean_text(item.headline))
+        summary = html.escape(ensure_complete_summary(item.summary))
         safe_url = html.escape(item.url.strip(), quote=True)
 
         block = (
             f"<b>{hashtag}: {headline}</b>\n"
             f"{summary}\n"
-            f'<a href="{safe_url}">Xem thêm ({source_name})</a>'
+            f'<a href="{safe_url}">Xem thêm</a>'
         )
         blocks.append(block)
 
