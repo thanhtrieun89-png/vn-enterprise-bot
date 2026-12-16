@@ -291,7 +291,21 @@
     "https://vneconomy.vn/thu-truong-bo-xay-dung-thi-truong-bat-dong-san-se-tung-buoc-chuyen-dich-theo-huong-minh-bach.htm",
     "https://vneconomy.vn/tphcm-lay-y-kien-ve-he-so-dieu-chinh-muc-thu-nhap-de-xet-mua-nha-o-xa-hoi.htm",
     "https://tuoitre.vn/khanh-hoa-lam-duong-ven-bien-hon-2400-ti-dong-ket-noi-khu-kinh-te-van-phong-100261216091830334.htm",
-    "https://tuoitre.vn/nganh-ban-dan-viet-nam-dung-de-doanh-nghiep-nho-ket-ngoai-cong-nha-may-100261212191903274.htm"
+    "https://tuoitre.vn/nganh-ban-dan-viet-nam-dung-de-doanh-nghiep-nho-ket-ngoai-cong-nha-may-100261212191903274.htm",
+    "https://cafef.vn/nha-quan-ly-de-xuat-siet-tran-nam-giu-cong-ty-chung-khoan-nao-dang-nam-nhieu-trai-phieu-nhat-188261216103643662.chn",
+    "https://cafef.vn/pnj-tim-tran-4-phien-lien-tiep-nhung-phai-tang-gan-500-moi-bang-dinh-dau-nam-188261216103144652.chn",
+    "https://vneconomy.vn/dong-tien-chop-co-hoi-o-co-phieu-vua-va-nho.htm",
+    "https://vneconomy.vn/ceo-pyn-fund-management-tiem-nang-gia-tang-gia-tri-duoc-tich-luy-dan-den-thoi-diem-se-bung-no.htm",
+    "https://vnexpress.net/hue-ho-tro-toi-da-30-ty-dong-xay-dung-ha-tang-cum-cong-nghiep-5156405.html",
+    "https://cafef.vn/pha-do-chung-cu-5-tang-gan-50-nam-tuoi-nhuong-cho-xay-toa-nha-15-tang-von-dau-tu-hon-500-ty-dong-18826121611351191.chn",
+    "https://cafef.vn/mot-loai-hinh-bat-dong-san-ha-noi-co-dien-bien-la-bat-ngo-tang-suc-hut-cuoi-nam-2026-188261216113224238.chn",
+    "https://cafef.vn/sau-gan-1-nam-khoi-cong-san-van-dong-135000-cho-ngoi-lon-nhat-hanh-tinh-do-vingroup-cua-ty-phu-pham-nhat-vuong-xay-dung-co-mai-che-dong-mo-tu-dong-hien-ra-sao-18826121611261119.chn",
+    "https://cafef.vn/hinh-anh-ca-si-khanh-phuong-va-hang-tram-bi-hai-tai-phien-xet-xu-cuu-ceo-cong-ty-nhat-nam-188261216112011715.chn",
+    "https://vneconomy.vn/them-co-so-de-ky-vong-thi-truong-bat-dong-san-se-am-hon.htm",
+    "https://thanhnien.vn/khoi-cong-du-an-tuyen-duong-lon-nhat-ninh-binh-gan-14000-ti-dong-185261216115114859.htm",
+    "https://thanhnien.vn/evnhanoi-thu-nghiem-tram-bien-ap-thong-minh-giam-sat-luoi-dien-tu-xa-18526121611402757.htm",
+    "https://thanhnien.vn/benh-vien-mat-sai-gon-song-han-trien-khai-cong-nghe-phaco-khong-dao-tai-da-nang-185261216112222724.htm",
+    "https://tuoitre.vn/nan-giai-xu-ly-nhung-chiec-tau-cao-toc-nam-bo-dai-ngay-o-ly-son-10026121609383924.htm"
   ],
   "titles": [
     "Doanh nghiệp Nhật gom mạnh cổ phiếu, Tập đoàn Thiên Long nói gì?",
@@ -585,6 +599,20 @@
     "Thứ trưởng Bộ Xây dựng: Thị trường bất động sản sẽ từng bước chuyển dịch theo hướng minh bạch",
     "TP.HCM lấy ý kiến về hệ số điều chỉnh mức thu nhập để xét mua nhà ở xã hội",
     "Khánh Hòa làm đường ven biển hơn 2.400 tỉ đồng kết nối Khu kinh tế Vân Phong",
-    "Ngành bán dẫn Việt Nam: Đừng để doanh nghiệp nhỏ kẹt ngoài cổng nhà máy"
+    "Ngành bán dẫn Việt Nam: Đừng để doanh nghiệp nhỏ kẹt ngoài cổng nhà máy",
+    "Nhà quản lý đề xuất siết trần nắm giữ, công ty chứng khoán nào đang nắm nhiều trái phiếu nhất?",
+    "PNJ tím trần 4 phiên liên tiếp nhưng phải tăng gần 500% mới bằng đỉnh đầu năm",
+    "Dòng tiền chớp cơ hội ở cổ phiếu vừa và nhỏ",
+    "CEO PYN Fund Management: Tiềm năng gia tăng giá trị được tích lũy dần, đến thời điểm sẽ bùng nổ",
+    "Huế hỗ trợ tối đa 30 tỷ đồng xây dựng hạ tầng cụm công nghiệp",
+    "Phá dỡ chung cư 5 tầng gần 50 năm tuổi, nhường chỗ xây tòa nhà 15 tầng, vốn đầu tư hơn 500 tỷ đồng",
+    "Một loại hình bất động sản Hà Nội có diễn biến \"lạ\", bất ngờ tăng sức hút cuối năm 2026",
+    "Sau gần 1 năm khởi công, sân vận động 135.000 chỗ ngồi lớn nhất hành tinh do Vingroup của tỷ phú Phạm Nhật Vượng xây dựng, có mái che đóng mở tự động hiện ra sao?",
+    "Hình ảnh ca sĩ Khánh Phương và hàng trăm bị hại tại phiên xét xử cựu CEO Công ty Nhật Nam",
+    "Thêm cơ sở để kỳ vọng thị trường bất động sản sẽ \"ấm\" hơn",
+    "Khởi công dự án tuyến đường lớn nhất Ninh Bình gần 14.000 tỉ đồng",
+    "EVNHANOI thử nghiệm trạm biến áp thông minh, giám sát lưới điện từ xa",
+    "Bệnh viện Mắt Sài Gòn Sông Hàn triển khai công nghệ Phaco Không Dao tại Đà Nẵng",
+    "Nan giải xử lý những chiếc tàu cao tốc nằm bờ dài ngày ở Lý Sơn"
   ]
 }
